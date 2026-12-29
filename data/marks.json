@@ -1,0 +1,14 @@
+[
+  {
+    "studentId": 3,
+    "tamil": 90,
+    "english": 56,
+    "core": 67,
+    "allied": 67,
+    "skill": 96,
+    "total": 376,
+    "average": 75.2,
+    "grade": "B",
+    "result": "Pass"
+  }
+]

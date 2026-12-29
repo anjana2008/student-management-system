@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Aruna",
+    "registerNumber": "CSE001",
+    "department": "Computer Science",
+    "year": "2",
+    "email": "aruna@gmail.com",
+    "phone": "9876543210"
+  },
+  {
+    "id": 2,
+    "name": "Anjana",
+    "registerNumber": "BCA002",
+    "department": "Computer Applications",
+    "year": "2",
+    "email": "anjanasatheesh6949@gmail.com",
+    "phone": "9876543216"
+  },
+  {
+    "id": 3,
+    "name": "Keerthana",
+    "registerNumber": "CSE003",
+    "department": "Computer Science",
+    "year": "2",
+    "email": "keerthanasree14@gmail.com",
+    "phone": "9876543214"
+  },
+  {
+    "name": "Arshiya",
+    "registerNumber": "BCA004",
+    "department": "Computer Applications",
+    "year": "2",
+    "email": "arshiya@gmail.com",
+    "phone": "9234567897",
+    "id": 4
+  }
+]

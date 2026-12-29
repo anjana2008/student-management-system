@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h2>StudentHub</h2>
+
+            <nav>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#students">Students</a>
+                <a href="#addStudent">Add Student</a>
+                <a href="#markmanagement">Mark Management</a>
+
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Student Management</h1>
+                    <p>Manage your college student records</p>
+                </div>
+
+                <button onclick="showAddForm()">
+                    + Add Student
+                </button>
+            </header>
+
+            <section id="dashboard" class="stats">
+
+                <div class="stat-card">
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Departments</p>
+                    <h2 id="totalDepartments">0</h2>
+                </div>
+
+            </section>
+
+            <section id="addStudent" class="form-section">
+
+                <h2 id="formTitle">Add New Student</h2>
+
+                <form id="studentForm">
+
+                    <input type="hidden" id="studentId">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label>Student Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter student name"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label>Register Number</label>
+                            <input
+                                type="text"
+                                id="registerNumber"
+                                placeholder="Enter register number"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label>Department</label>
+                            <select id="department" required>
+                                <option value="">Select Department</option>
+                                <option>Computer Science</option>
+                                <option>Computer Applications</option>
+                                <option>Information Technology</option>
+                                <option>Commerce</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Year</label>
+                            <select id="year" required>
+                                <option value="">Select Year</option>
+                                <option value="1">First Year</option>
+                                <option value="2">Second Year</option>
+                                <option value="3">Third Year</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Email</label>
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter email"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label>Phone Number</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                                placeholder="10 digit phone number"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submitButton">
+                            Save Student
+                        </button>
+
+                        <button
+                            type="button"
+                            class="cancel-button"
+                            onclick="resetForm()"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section id="students" class="table-section">
+
+                <div class="table-heading">
+                    <h2>Student Records</h2>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search students..."
+                    >
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Register No.</th>
+                                <th>Department</th>
+                                <th>Year</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTableBody"></tbody>
+                    </table>
+                </div>
+
+            </section>
+            <section id="markManagement" class="form-section">
+
+    <h2>Mark Management</h2>
+
+    <form id="markForm">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Select Student</label>
+                <select id="markStudent" required>
+                    <option value="">Select Student</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Tamil</label>
+                <input type="number"
+                    id="tamilMark"
+                    min="0" max="100"
+                    placeholder="Enter Tamil mark"
+                    required>
+            </div>
+
+            <div>
+                <label>English</label>
+                <input type="number"
+                    id="englishMark"
+                    min="0" max="100"
+                    placeholder="Enter English mark"
+                    required>
+            </div>
+
+            <div>
+                <label>Core</label>
+                <input type="number"
+                    id="coreMark"
+                    min="0" max="100"
+                    placeholder="Enter Core mark"
+                    required>
+            </div>
+
+            <div>
+                <label>Allied</label>
+                <input type="number"
+                    id="alliedMark"
+                    min="0" max="100"
+                    placeholder="Enter Allied mark"
+                    required>
+            </div>
+
+            <div>
+                <label>Skill</label>
+                <input type="number"
+                    id="skillMark"
+                    min="0" max="100"
+                    placeholder="Enter Skill mark"
+                    required>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">
+                Save Marks
+            </button>
+
+            <button type="reset"
+                class="cancel-button">
+                Clear
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+<section class="table-section">
+
+    <h2>Student Mark Records</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Register No.</th>
+                    <th>Total</th>
+                    <th>Average</th>
+                    <th>Grade</th>
+                    <th>Result</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="markTableBody"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
